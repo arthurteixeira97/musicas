@@ -1,10 +1,10 @@
-// Cole aqui o que o Firebase mostra em Configurações do projeto > Seus apps.
+// Configuração do projeto musicas-imobarra no Firebase.
 // Esses dados podem ser públicos: quem protege a lista são as regras do Firestore.
 const firebaseConfig = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  projectId: "COLE_AQUI",
-  storageBucket: "COLE_AQUI",
-  messagingSenderId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+  apiKey: "AIzaSyCS91b0UilC2B651DMY73YxmdlbGk7v_Vw",
+  authDomain: "musicas-imobarra.firebaseapp.com",
+  projectId: "musicas-imobarra",
+  storageBucket: "musicas-imobarra.firebasestorage.app",
+  messagingSenderId: "467015419031",
+  appId: "1:467015419031:web:8f1b4c0f852d5eeded95d2"
 };
