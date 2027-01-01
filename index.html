@@ -490,5 +490,19 @@ const boot=async st=>{
   },()=>{live.err='Não consegui carregar as músicas.';draw()});
 };
 boot();
+// Versão nova no ar: ao abrir ou voltar para o app, recarrega sozinho (nunca com som tocando ou no meio de uma edição)
+const mine=[...document.querySelectorAll('script:not([src]),style')].map(e=>e.textContent);let looking=false;
+async function fresh(){
+  if(looking||document.hidden||!/^http/.test(location.protocol))return;looking=true;
+  try{
+    const r=await fetch('./',{cache:'no-store'});if(!r.ok)return;const copy=r.clone(),t=await r.text();
+    if(!t.includes('</html>')||mine.every(x=>t.includes(x)))return;
+    if(play||drag||busy||document.querySelector('dialog[open]')||document.activeElement?.matches('input,select')||Date.now()-(+sessionStorage.getItem('nova')||0)<6e4)return;
+    sessionStorage.setItem('nova',Date.now());
+    if('caches'in window)await (await caches.open('musicas-1')).put('./',copy);
+    if(chosen)keep();location.reload();
+  }catch{}finally{looking=false}
+}
+document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',fresh);
 }
 </script></body></html>
