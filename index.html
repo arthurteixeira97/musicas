@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Músicas da semana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f6f4ea);--top:light-dark(#ffe100,#ffe100);--soft:light-dark(#5c5c58,#b3b1a6);--line:light-dark(#dcdcd6,#34342f);--red:light-dark(#d3141c,#ff5a5a);--redbg:#d3141c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+.w{max-width:900px;margin:auto;padding-inline:16px}
+button,input,select,a.b{font:inherit;color:inherit;min-height:44px;border-radius:6px}
+button,a.b{cursor:pointer;border:0;background:none;padding:0 12px;font-weight:650}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#d3141c">
+<style>
+.ro .grip,.ro #wl .x,.ro .ed,.ro #novo,.ro #semana .tools,.ro #cl .tools,.ro .res,.ro .acts,.ro [data-ed],.ro [data-ct],.ro [data-cl],.ro [data-cr],.ro .hd::after{display:none!important}
+.ro .ttl{cursor:auto;text-decoration:none!important}
+.ro .week .dr{grid-template-columns:minmax(0,1fr) 98px 34px!important}.ro .tb .row{grid-template-columns:minmax(0,1fr) 76px 52px!important}
+.ro #cl .n{padding-left:10px}.ro #cl .hd span:first-child{grid-column:auto;padding-left:10px}
+</style></head><body class="ro">
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:8px;padding-block:8px}
+#menu{flex:none;width:44px;padding:0;margin-left:-10px;display:grid;place-items:center}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:850;font-stretch:88%}
+header p{margin:2px 0 0;font-size:14px;line-height:1.3;color:var(--soft)}
+#nav{position:fixed;inset:0 auto 0 0;margin:0;width:min(280px,80vw);height:100%;max-height:none;border-radius:0;padding:12px}
+#nav hr{border:0;border-top:1px solid var(--line);margin:10px 0}#nav [data-m]{font-size:16px;font-weight:500;min-height:46px}#dy p{margin:8px 0}#dy a{color:inherit}
+#nav button{display:block;width:100%;text-align:left;min-height:52px;font-size:19px}
+#nav [aria-current=page]{background:var(--top);color:#111}
+#nav[open]{animation:sl .18s ease-out}@keyframes sl{from{transform:translateX(-100%)}}
+</style>
+<header><div class="w"><button id="menu" aria-label="Abrir menu" aria-haspopup="dialog"><svg width="24" height="18" aria-hidden="true"><path d="M0 2h24M0 9h24M0 16h24" stroke="currentColor" stroke-width="2.5"/></svg></button><div><h1 id="h">Músicas da semana</h1><p id="sub">Carregando…</p></div></div></header>
+<dialog id="nav" aria-label="Menu"><nav><button id="t-todas" data-v="todas">Músicas</button><button id="t-semana" data-v="semana">Semana</button><button id="t-cantatas" data-v="cantatas">Cantata</button><button id="t-vs" data-v="vs">VS</button><hr><button data-m="config" class="ed">Configurar playlist</button><button data-m="backup">Baixar backup</button><button data-m="restore" class="ed">Restaurar backup</button><button data-m="excel">Baixar para o Excel</button><hr><button id="lg" data-m="login">Entrar para editar</button></nav></dialog>
+<style>
+main{padding-block:12px 120px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tools input{flex:1 1 200px;font-size:16px;padding:0 12px;border:2px solid var(--ink);background:var(--bg)}
+.tools button,.big{border:2px solid var(--ink)}
+.tools [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.n{font-weight:700;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.s{color:var(--soft);font-size:14px}
+.bpm{border:0;padding:0 8px;font-weight:850;font-size:26px;font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
+.bpm{display:inline-flex;align-items:center;justify-content:space-between;gap:4px}.bpm svg{flex:none;color:var(--red)}.bpm.on svg{color:#fff}.tb .bpm{padding:0 7px}
+.n .vsb{display:flex;width:max-content}
+.sig{font-weight:750;font-size:18px;width:34px}.sig.c{color:var(--red)}
+.week .n{font-size:17px}.week .bpm{font-size:30px;line-height:1;min-width:0;font-stretch:85%}.week .sig{width:auto;text-align:center;font-size:17px}
+.yt{display:block;color:var(--soft);font-size:14px;line-height:1.3;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{width:40px;padding:0;font-size:24px;font-weight:400;color:var(--soft)}
+.res{margin-bottom:8px}.res button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;border-bottom:1px solid var(--line);border-radius:0}.res button span:first-child{flex:1}.res button:hover{background:var(--line)}.res .nw{color:var(--red)}
+.on{background:var(--redbg);color:#fff}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-left:-12px}
+.acts select{border:2px solid var(--red);background:var(--bg);padding:0 8px;max-width:100%;margin-left:12px}
+.acts a,.acts button{font-size:15px;display:inline-flex;align-items:center}
+.add{grid-column:1/-1;justify-self:start;margin-left:-12px;font-size:15px;color:var(--red)}
+.tb .row{grid-template-columns:minmax(0,1fr) 76px 52px 68px;gap:0;padding:2px 0}.tb .n{font-size:17px;padding:0 6px 0 10px}#cl .n{padding-left:0}.tb .bpm{min-width:0;font-size:22px;text-align:center}.tb .sig{width:auto;text-align:center;font-size:17px}.tb .row>button:last-child{padding:0 4px;font-size:15px}
+.tb .hd{padding:0;align-items:stretch;border:0;font-weight:800;text-align:center}.hd span{padding:7px 4px}.hd span:nth-child(1){background:#ffe100;color:#111;text-align:left;padding-left:10px}.hd span:nth-child(2){background:#d3141c;color:#fff}.hd span:nth-child(3){background:#12235c;color:#fff}.hd::after{content:'';background:#12235c}
+.dr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg)}
+.week .dr{grid-template-columns:36px minmax(0,1fr) 98px 34px 40px;gap:0 8px;padding:3px 0;min-height:52px}#cl .row{grid-template-columns:44px minmax(0,1fr) 68px 48px 54px}#cl .grip{margin:0}#cl .hd span:first-child{grid-column:span 2;padding-left:44px}
+.grip{width:44px;padding:0 0 0 2px;margin-right:-8px;touch-action:none;cursor:grab;color:var(--soft);text-align:left}
+.moving .dr{transition:transform .15s}.dr.held{transition:none;position:relative;z-index:2;box-shadow:0 6px 24px #0006;border-radius:6px;cursor:grabbing}
+.ch h2{flex:1}.ttl{font:inherit;padding:0;text-align:left;overflow-wrap:anywhere}.ttl:hover{text-decoration:underline}#ct{width:100%;font:inherit;padding:0 8px;border:2px solid var(--ink);background:var(--bg)}
+.tools .new{background:var(--redbg);color:#fff;border-color:var(--redbg)}
+.ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}.ch h2{margin:16px 0 8px}
+dialog{width:min(440px,calc(100vw - 32px));border:0;border-radius:8px;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog h2{margin-top:0}
+dialog label{display:block;font-weight:650;margin-top:12px}dialog input,dialog select{display:block;width:100%;font-size:16px;padding:0 12px;border:2px solid var(--ink);background:var(--bg);font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.end{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.end button{border:2px solid var(--ink)}.end [type=submit]{background:var(--ink);color:var(--bg)}#msg{color:var(--red);margin:10px 0 0}
+.empty{padding:48px 0;max-width:34em}.empty h2,h2{font-size:26px;line-height:1.1;margin:20px 0 8px}
+#bar{position:fixed;inset:auto 0 0;background:var(--redbg);color:#fff}
+#bar .w{display:flex;align-items:center;gap:12px;padding-block:10px}
+#bar b{flex:1}#bar button{background:#fff;color:#111}
+#beat{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #fff}#beat.x{background:#fff}#pp{min-width:104px}#bar #stop{background:none;color:#fff;font-size:26px;font-weight:400;padding:0 6px}
+.vsb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;margin:3px 0;border:2px solid var(--ink);font-size:14px}.vsb svg{color:var(--red)}.vsb.on{border-color:var(--redbg)}.vsb.on svg{color:#fff}
+.vr{display:grid;grid-template-columns:auto minmax(0,1fr) 40px;gap:2px 10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.vr .s{overflow-wrap:anywhere}.vr select{grid-column:2;width:100%;border:2px solid var(--ink);background:var(--bg);padding:0 8px;font-size:16px}.vr select.no{border-color:var(--red)}
+#seek{display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums;padding-bottom:6px!important}#seek input{flex:1;accent-color:#fff;min-height:32px;padding:0}
+#toast{position:fixed;left:16px;right:16px;bottom:76px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 6px 6px 16px;display:flex;align-items:center;justify-content:space-between}
+</style>
+<main class="w">
+<section id="semana" class="week"><div class="tools"><input id="aw" data-fi="w" type="search" autocomplete="off" placeholder="Digite para adicionar música" aria-label="Adicionar música na semana"><button id="sync">Atualizar playlist</button></div><div class="res" id="rw"></div><div id="wl"></div></section>
+<section id="todas" hidden><div class="tools"><button class="new" id="novo">Nova música</button><input id="q" type="search" placeholder="Buscar música ou BPM" aria-label="Buscar música ou BPM"><button id="f4" data-f="4/4" aria-pressed="false">4/4</button><button id="f6" data-f="6/8" aria-pressed="false">6/8</button><button id="ord">Ordenar por BPM</button></div><div id="list" class="tb"></div></section>
+<section id="cantatas" hidden><div id="cl" class="tb"></div></section>
+<section id="vs" hidden><div class="tools"><button class="new" id="vadd">Adicionar arquivos de VS</button></div><p class="s">Os arquivos ficam só neste aparelho e tocam sem internet.</p><div id="vl"></div></section>
+</main>
+<input type="file" id="vf" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg,.flac" multiple hidden>
+<dialog id="dlg" aria-labelledby="dt"><form id="fs"><h2 id="dt"></h2><label>Nome<input id="fn" maxlength="120" autocomplete="off"></label><div class="two"><label>BPM<input id="fb" inputmode="decimal" autocomplete="off"></label><label>Assinatura<select id="fg"><option>4/4</option><option>6/8</option><option>3/4</option><option>2/4</option><option>12/8</option></select></label></div><p id="msg" role="alert"></p><div class="end"><button type="submit">Salvar</button><button type="button" id="fw">Pôr na semana</button><button type="button" id="fx">Excluir</button><button type="button" id="fq">Cancelar</button></div></form></dialog>
+<dialog id="dy" aria-labelledby="yt1"><form id="fy"><h2 id="yt1">Configurar playlist</h2><label>Link da playlist<input id="yl" autocomplete="off"></label><label>Chave de API do YouTube<input id="yk" type="password" autocomplete="off"></label><p class="s">A chave é gratuita, criada no <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud</a>, e só quem pode editar consegue ver.</p><p id="ym" role="alert" style="color:var(--red)"></p><div class="end"><button type="submit">Salvar e atualizar</button><button type="button" id="yq">Cancelar</button></div></form></dialog>
+<input type="file" id="rs" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
+<div id="bar" hidden><div class="w" id="seek" hidden><span id="t1">0:00</span><input type="range" id="sk" min="0" max="1" step="0.1" value="0" aria-label="Posição no VS"><span id="t2">0:00</span></div><div class="w"><b></b><i id="beat" aria-hidden="true"></i><button id="pp" title="Barra de espaço">Pausar</button><button id="stop" aria-label="Fechar o click">×</button></div></div>
+<script src="firebase-config.js"></script>
+<script>
+// Dados no Firestore: todo mundo lê, só os e-mails das regras gravam.
+const Nuvem=(()=>{
+  const B='https://www.gstatic.com/firebasejs/13.5.1/';let fb=null;
+  const snap=s=>({exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
+  const ready=(async()=>{
+    const c=typeof firebaseConfig==='undefined'?null:firebaseConfig;
+    if(!c?.projectId||/COLE/.test(c.apiKey))throw new Error('config');
+    const[A,F,U]=await Promise.all(['app','firestore','auth'].map(n=>import(B+'firebase-'+n+'.js'))),app=A.initializeApp(c);
+    const fs=F.initializeFirestore(app,{ignoreUndefinedProperties:true,localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+    return fb={F,U,fs,auth:U.getAuth(app)};
+  })();
+  const ref=p=>fb.F.doc(fb.fs,p);
+  return{ready,
+    doc:p=>({onSnapshot:(f,e)=>fb.F.onSnapshot(ref(p),{includeMetadataChanges:true},s=>f(snap(s)),e),set:d=>fb.F.setDoc(ref(p),d),get:async()=>snap(await fb.F.getDoc(ref(p)))}),
+    async setAll(m){const b=fb.F.writeBatch(fb.fs);for(const[p,d]of Object.entries(m))b.set(ref(p),d);await b.commit()},
+    onUser:f=>fb.U.onAuthStateChanged(fb.auth,f),
+    login:()=>fb.U.signInWithPopup(fb.auth,new fb.U.GoogleAuthProvider()),logout:()=>fb.U.signOut(fb.auth)};
+})();
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const key=s=>s.n+'|'+s.b+'|'+s.s,fmt=b=>String(b).replace('.',',');
+let D={planilha:null,semana:null,vinculos:null},live={},db=null,S={v:'',q:'',f:'',o:'n'},play=null;
+try{Object.assign(D,JSON.parse(localStorage.getItem('repertorio')||'{}'))}catch{}
+const songs=()=>D.planilha?.songs||[];
+// Liga o título do vídeo a uma linha da planilha. sure=false pede conferência.
+function match(t){
+  const segs=String(t).split(/\s[-–—]\s|[|()\[\]•:]/).map(norm).filter(Boolean),all=' '+norm(t)+' ';
+  let c=songs().filter(s=>segs.includes(norm(s.n)));
+  if(c.length)return{c,sure:new Set(c.map(s=>norm(s.n))).size===1&&c.length===1};
+  c=songs().filter(s=>{const n=norm(s.n);return n.length>8&&n.includes(' ')&&all.includes(' '+n+' ')});
+  const m=Math.max(0,...c.map(s=>s.n.length));
+  return{c:c.filter(s=>s.n.length===m),sure:false};
+}
+function resolve(it){
+  const k=(it.videoId&&D.vinculos?.map?.[it.videoId])||it.key,f=k&&songs().find(s=>key(s)===k);
+  if(f)return{s:f,sure:true};
+  if(k){const same=songs().filter(s=>s.n===k.split('|')[0]);if(same.length===1)return{s:same[0],sure:true}}
+  const m=match(it.title||k?.split('|')[0]||'');return{s:m.c[0],sure:m.sure};
+}
+const bpm=s=>`<button class="bpm${play===key(s)?' on':''}" data-p="${esc(key(s))}" aria-label="${play===key(s)?'Pausar':'Tocar'} o click de ${esc(s.n)}, ${fmt(s.b)} BPM"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="${play===key(s)?'M0 1h12v12H0z':'M0 0l12 7-12 7z'}"/></svg><span>${fmt(s.b)}</span></button><span class="sig ${s.s!=='4/4'?'c':''}">${esc(s.s)}</span>`;
+function drawWeek(){
+  const W=D.semana?.items||[],opts=()=>songs().slice().sort((a,b)=>a.n.localeCompare(b.n,'pt-BR')).map(x=>`<option value="${esc(key(x))}">${esc(x.n)} (${fmt(x.b)}, ${esc(x.s)})</option>`).join('');
+  $('wl').innerHTML=W.map((it,i)=>{
+    const r=resolve(it),s=r.s,n=s?s.n:it.title,yt=/^[\w-]{11}$/.test(it.videoId||'')?`<a class="yt" href="https://www.youtube.com/watch?v=${it.videoId}" target="_blank" rel="noopener">${s?esc(it.title):'Abrir no YouTube'}</a>`:'';
+    const pick=!r.sure?`<div class="acts"><select id="s${i}" data-link="${i}" aria-label="Qual música da lista é esta?"><option value="">${s?'Confira: é esta mesmo?':'Não achei na lista: escolher'}</option>${opts()}</select></div>`:'';
+    return `<div class="row dr" data-g="w">${grip(n)}<div><div class="n">${esc(n)}</div>${yt}${s?vsb(s):''}</div>${s?bpm(s):'<span class="s">sem tempo</span><span></span>'}<button class="x" data-rm="${i}" aria-label="Tirar ${esc(n)} da semana">×</button>${pick}</div>`}).join('')||`<div class="empty"><h2>Nenhuma música na semana ainda</h2><p>${canEdit?'Digite o nome acima para adicionar, ou atualize pela playlist.':'Quando a lista da semana for montada, ela aparece aqui.'}</p></div>`;
+}
+// VS: arquivos de áudio guardados neste aparelho (IndexedDB), cada um ligado a uma música
+let VS=[];
+const ico=on=>`<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="${on?'M0 1h12v12H0z':'M0 0l12 7-12 7z'}"/></svg>`;
+const vbtn=(f,n)=>{const on=play==='vs:'+f.id;return`<button class="vsb${on?' on':''}" data-p="vs:${f.id}" aria-label="${on?'Pausar':'Tocar'} o VS de ${esc(n)}">${ico(on)}VS</button>`};
+const vsb=s=>{const f=VS.find(x=>x.k===key(s));return f?vbtn(f,s.n):''};
+const vdb=(mode,fn)=>new Promise((ok,no)=>{
+  const o=indexedDB.open('repertorio-vs',1);o.onupgradeneeded=()=>o.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});o.onerror=()=>no(o.error);
+  o.onsuccess=()=>{let q;const t=o.result.transaction('f',mode);t.oncomplete=()=>{o.result.close();ok(q?.result)};t.onerror=t.onabort=()=>{o.result.close();no(t.error||q?.error)};try{q=fn(t.objectStore('f'))}catch(e){no(e);t.abort()}};
+});
+const vload=async()=>{try{VS=await vdb('readonly',s=>s.getAll())}catch{VS=[]}draw()};
+const vput=async f=>{await vdb('readwrite',s=>s.put(f));await vload()};
+// Nome do arquivo sem número da faixa, extensão, "VS", BPM etc.
+function guess(name){
+  const c=match(name.replace(/\.[^.]+$/,'').replace(/_/g,' ').replace(/^\d{1,2}[\s.-]+/,'').replace(/\b(vs|playback|multitracks?|click|est[eé]reo|stereo|mix|\d{2,3}\s*bpm)\b/gi,' - ')).c;
+  return c.length===1?key(c[0]):'';
+}
+async function vadd(files){
+  navigator.storage?.persist?.().catch(()=>{});let n=0;
+  for(const f of files){
+    const rec={k:guess(f.name),name:f.name};
+    try{
+      try{await vdb('readwrite',s=>s.add({...rec,blob:f}))}
+      catch(e){if(e?.name==='QuotaExceededError'||e?.name==='SecurityError')throw e;const b=await f.arrayBuffer();await vdb('readwrite',s=>s.add({...rec,blob:new Blob([b],{type:f.type})}))} // copia o conteúdo, se o navegador não aceitar o arquivo direto
+      n++;
+    }catch(e){
+      console.error('VS',f.name,f.size,e);await vload();
+      return toast(window.top!==window?'Você está na prévia, que não guarda arquivos. Baixe o app e abra no Chrome.':({QuotaExceededError:'Acabou o espaço deste navegador. Tire algum VS.',NotReadableError:'Não consegui ler '+f.name+'. Se está no iCloud ou Drive, baixe para o Mac antes.',SecurityError:'Este navegador bloqueou o armazenamento. Abra no Chrome, fora da janela anônima.'}[e?.name]||'Não consegui guardar '+f.name+' ('+(e?.name||'erro')+')'));
+    }
+  }
+  await vload();const no=VS.filter(f=>!songs().some(s=>key(s)===f.k)).length;
+  if(n===files.length)toast(no?`${pl(n,'arquivo guardado','arquivos guardados')}. Falta escolher a música de ${no}.`:pl(n,'arquivo guardado','arquivos guardados'));
+}
+function drawVS(){
+  const L=songs().slice().sort((a,b)=>a.n.localeCompare(b.n,'pt-BR'));
+  $('vl').innerHTML=VS.map(f=>{const s=songs().find(x=>key(x)===f.k);return`<div class="vr">${vbtn(f,s?.n||f.name)}<div><div class="n">${esc(s?s.n:'Sem música')}</div><div class="s">${esc(f.name)}, ${(f.blob.size/1048576).toFixed(1).replace('.',',')} MB</div></div><button class="x" data-vx="${f.id}" aria-label="Apagar ${esc(f.name)} deste aparelho">×</button><select id="v${f.id}" data-vk="${f.id}" class="${s?'':'no'}" aria-label="Música deste VS"><option value="">Escolher música</option>${L.map(x=>`<option value="${esc(key(x))}"${key(x)===f.k?' selected':''}>${esc(x.n)} (${fmt(x.b)}, ${esc(x.s)})</option>`).join('')}</select></div>`}).join('')||'<div class="empty"><h2>Nenhum VS ainda</h2><p>Adicione um ou vários de uma vez. Se o arquivo tiver o nome da música, ele já entra ligado a ela.</p></div>';
+}
+const grip=n=>`<button class="grip" aria-label="Mover ${esc(n)}: arraste ou use as setas do teclado"><svg width="20" height="14" aria-hidden="true"><path d="M0 1.5h20M0 7h20M0 12.5h20" stroke="currentColor" stroke-width="2"/></svg></button>`;
+const HD='<div class="row hd"><span>Nome</span><span>Time</span><span>Sig</span></div>';
+function drawList(){
+  const q=norm(S.q),wk=new Set((D.semana?.items||[]).map(i=>{const s=resolve(i).s;return s&&key(s)}));
+  const L=songs().filter(s=>(!S.f||s.s===S.f)&&(!q||norm(s.n).includes(q)||String(s.b).startsWith(S.q.trim().replace(',','.')))).sort((a,b)=>(S.o==='b'&&a.b-b.b)||a.n.localeCompare(b.n,'pt-BR'));
+  $('list').innerHTML=L.length?HD+L.map(s=>`<div class="row"><div class="n">${esc(s.n)}${wk.has(key(s))?' <span class="s">na semana</span>':''}${vsb(s)}</div>${bpm(s)}<button data-ed="${esc(key(s))}" aria-label="Editar ${esc(s.n)}">Editar</button></div>`).join(''):'<p class="empty">Nenhuma música encontrada.</p>';
+}
+function draw(){
+  if(drag){drag.late=true;return}
+  if(!chosen)S.v=D.semana?.items?.length?'semana':'todas';
+  for(const v of['semana','todas','cantatas','vs']){$(v).hidden=S.v!==v;$('t-'+v).setAttribute('aria-current',S.v===v?'page':'false')}
+  $('h').textContent={semana:'Músicas da semana',todas:'Músicas',cantatas:'Cantata',vs:'VS'}[S.v];
+  const u=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  const p=D.planilha,w=D.semana;
+  $('sub').textContent=S.v==='vs'?pl(VS.length,'arquivo neste aparelho','arquivos neste aparelho'):!p?(live.err||(live.planilha?(canEdit?'Banco vazio. No menu, use Restaurar backup para trazer suas músicas.':'Ainda sem músicas.'):'Carregando…')):S.v==='semana'?`${w?.playlistTitle?w.playlistTitle+', ':''}${pl(w?.items?.length||0,'música','músicas')}${w?.updatedAt?', atualizado em '+u(w.updatedAt):''}`:S.v==='todas'?`${pl(p.songs.length,'música guardada','músicas guardadas')}, última mudança em ${u(p.updatedAt)}`:pl((p.cantatas||[]).reduce((n,c)=>n+c.songs.length,0),'música','músicas');
+  for(const b of document.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',S.f===b.dataset.f);
+  $('ord').textContent=S.o==='b'?'Ordenar por nome':'Ordenar por BPM';
+  drawWeek();drawList();drawVS();
+  if($('ct'))return; // nome em edição: redesenha ao terminar
+  const ae=document.activeElement,keep=$('cl').contains(ae)&&ae.dataset.fi!=null&&{id:ae.id,v:ae.value};
+  $('cl').innerHTML=(p?.cantatas||[]).map((c,i)=>`<div class="ch"><h2><button class="ttl" data-cn="${i}" title="Clique para mudar o nome">${esc(c.title)}</button></h2>${p.antes?.songs?.length?`<button data-cr="${i}" title="${esc(p.antes.title)}, ${pl(p.antes.songs.length,'música','músicas')}">Restaurar anterior</button>`:''}<button data-cl="${i}"${c.songs.length?'':' disabled'}>Limpar</button></div><div class="tools"><input id="a${i}" data-fi="${i}" type="search" autocomplete="off" placeholder="Digite para adicionar música" aria-label="Adicionar música em ${esc(c.title)}"></div><div class="res" id="r${i}"></div>${c.songs.length?HD:''}${c.songs.map((s,j)=>`<div class="row dr" data-g="${i}">${grip(s.n)}<div class="n">${esc(s.n)}${vsb(s)}</div>${bpm(s)}<button data-ct="${i},${j}" aria-label="Tirar ${esc(s.n)}">Tirar</button></div>`).join('')}`).join('');
+  if(keep&&$(keep.id)){$(keep.id).value=keep.v;$(keep.id).focus({preventScroll:true});find($(keep.id))}
+}
+// ponytail: um documento para a semana toda; última gravação vence se duas pessoas editarem juntas
+let undo=null,tt,user=null,canEdit=false,ytc={};
+// O documento acesso/youtube só abre para quem as regras deixam editar: se abrir, a pessoa edita.
+async function access(u){
+  user=u;canEdit=false;ytc={};
+  if(u)try{const s=await Nuvem.doc('acesso/youtube').get();canEdit=true;ytc=s.data()||{}}
+    catch(e){toast(e.code==='permission-denied'?u.email+' pode ver, mas não editar.':'Não consegui conferir seu acesso. Abra de novo com internet.')}
+  document.body.classList.toggle('ro',!canEdit);$('lg').textContent=u?'Sair de '+u.email:'Entrar para editar';draw();auto();
+}
+// Quem edita, ao abrir, já recebe a playlist relida se a última leitura tem mais de 12 horas
+let did=false;
+function auto(){if(!did&&canEdit&&ytc.key&&live.semana&&Date.now()-(D.semana?.syncedAt||0)>432e5){did=true;sync()}}
+function toast(m,u){$('toast').firstChild.textContent=m;$('toast').lastChild.hidden=!u;undo=u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+async function save(name,data,msg,u){
+  if(!canEdit){toast('Entre com uma conta liberada para editar.');return}
+  if(!db||!live[name]){toast('Ainda conectando. Tente de novo em instantes.');return}
+  const old=D[name];D[name]=data;draw();
+  try{await db.doc('app/'+name).set(data);if(msg)toast(msg,u);return true}catch(e){D[name]=old;draw();toast(e.code==='permission-denied'?'Essa conta não pode editar.':'Não deu para salvar. Confira a internet.')}
+}
+const week=(items,msg,u)=>save('semana',{...(D.semana||{}),items,updatedAt:Date.now()},msg,u);
+const store=(o,msg,u)=>save('planilha',{...D.planilha,...o,updatedAt:Date.now()},msg,u);
+let ed=null;
+let dest=null;
+function edit(k,name='',to=null){
+  dest=to;
+  const s=songs().find(x=>key(x)===k);ed=s?k:null;$('dt').textContent=s?'Editar música':'Nova música';
+  $('fn').value=s?.n||name;$('fb').value=s?fmt(s.b):'';$('fg').value=s?.s||'4/4';$('msg').textContent='';
+  $('fx').hidden=!s;$('fw').hidden=!s;$('dlg').showModal();
+}
+$('fs').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const x={n:$('fn').value.trim().replace(/\|/g,'/'),b:Number($('fb').value.trim().replace(',','.')),s:$('fg').value},k=key(x),old=ed;
+  if(!x.n)return $('msg').textContent='Escreva o nome da música.';
+  if(!(x.b>=20&&x.b<=400))return $('msg').textContent='O BPM precisa ser um número entre 20 e 400.';
+  if(k!==old&&songs().some(s=>key(s)===k))return $('msg').textContent='Essa música já está na lista com esse BPM e assinatura.';
+  if(!live.planilha)return $('msg').textContent='Ainda conectando. Tente de novo em instantes.';
+  $('dlg').close();if(k===old)return;
+  const sw=s=>key(s)===old?x:s;
+  const ok=await store(old?{songs:songs().map(sw),cantatas:(D.planilha.cantatas||[]).map(c=>({...c,songs:c.songs.map(sw)})),antes:D.planilha.antes?{...D.planilha.antes,songs:D.planilha.antes.songs.map(sw)}:null}:{songs:[...songs(),x]},old?'Música atualizada':'Música guardada');
+  if(ok&&!old&&dest!=null)await put(dest,k);
+  if(!ok||!old)return;
+  for(const f of VS.filter(f=>f.k===old))await vput({...f,k});
+  // a semana e as ligações do YouTube apontam para a música: acompanham a edição
+  if(D.semana?.items?.some(i=>i.key===old))await week(D.semana.items.map(i=>i.key===old?{...i,key:k}:i));
+  const m=D.vinculos?.map||{};if(Object.values(m).includes(old))await save('vinculos',{map:Object.fromEntries(Object.entries(m).map(([v,q])=>[v,q===old?k:q]))});
+});
+// Clicar no nome da cantata vira campo: Enter ou clicar fora salva, Esc cancela
+function rename(b){
+  const i=+b.dataset.cn,C=D.planilha.cantatas,el=document.createElement('input');let done=false;
+  el.id='ct';el.maxLength=80;el.autocomplete='off';el.value=C[i].title;el.setAttribute('aria-label','Nome da cantata');
+  const end=ok=>{if(done)return;done=true;const t=el.value.trim(),now=D.planilha.cantatas;el.id='';
+    if(ok&&t&&t!==now[i].title)store({cantatas:now.map((c,n)=>n===i?{...c,title:t}:c)},'Nome mudado',()=>store({cantatas:now}));else draw()};
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();end(e.key==='Enter')}});
+  el.addEventListener('blur',()=>end(true));b.replaceWith(el);el.focus();el.select();
+}
+// Busca para adicionar: g é 'w' (semana) ou o número da cantata
+const inG=g=>new Set(g==='w'?(D.semana?.items||[]).map(i=>{const s=resolve(i).s;return s&&key(s)}):(D.planilha?.cantatas?.[g]?.songs||[]).map(key));
+function find(el){
+  const g=el.dataset.fi,q=norm(el.value),out=$('r'+g);if(!q){out.innerHTML='';return}
+  const has=inG(g),L=songs().filter(s=>norm(s.n).includes(q)).sort((a,b)=>norm(b.n).startsWith(q)-norm(a.n).startsWith(q)||a.n.localeCompare(b.n,'pt-BR')).slice(0,6);
+  out.innerHTML=L.map(s=>has.has(key(s))?`<button disabled><span>${esc(s.n)}</span><span>já está aqui</span></button>`:`<button data-put="${esc(key(s))}" data-to="${g}"><span>${esc(s.n)}</span><span>${fmt(s.b)}</span><span>${esc(s.s)}</span></button>`).join('')+`<button class="nw" data-nw="${g}"><span>Cadastrar “${esc(el.value.trim())}”</span></button>`;
+}
+function put(g,k){
+  const el=$('a'+g);if(el){el.value='';find(el);el.focus({preventScroll:true})}
+  if(inG(g).has(k))return toast('Já está aí');
+  if(g==='w'){const W=D.semana?.items||[];return week([...W,{key:k}],'Adicionada à semana',()=>week(W))}
+  const C=D.planilha.cantatas,x=songs().find(s=>key(s)===k);
+  return store({cantatas:C.map((c,n)=>n==g?{...c,songs:[...c.songs,x]}:c)},'Adicionada à cantata');
+}
+document.addEventListener('input',e=>{if(e.target.dataset?.fi!=null)find(e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.fi!=null){e.preventDefault();$('r'+e.target.dataset.fi).querySelector('[data-put]')?.click()}});
+// Atualizar playlist: lê direto do YouTube com a chave guardada no Firestore
+let busy=false;const cfg=()=>ytc;
+function config(){const c=cfg();$('yk').value=c.key||'';$('yl').value=c.url||'https://www.youtube.com/playlist?list=PLVJWuIqM39c-fDHi9AoVQAv-fi0Ow5GYD';$('ym').textContent='';$('dy').showModal()}
+const listId=u=>(String(u).match(/[?&]list=([\w-]+)/)||String(u).trim().match(/^([\w-]{12,})$/)||[])[1];
+// Segundo caminho, para quando o navegador barra o fetch de um arquivo local
+const viaScript=url=>new Promise((ok,no)=>{
+  const n='yt'+Date.now()+Math.random().toString(36).slice(2),el=document.createElement('script'),end=f=>v=>{clearTimeout(t);delete window[n];el.remove();f(v)},t=setTimeout(()=>end(no)(new Error('bloqueado')),15000);
+  window[n]=end(ok);el.onerror=()=>end(no)(new Error('bloqueado'));el.src=url+'&callback='+n;document.head.append(el);
+});
+async function yt(path,q){
+  const url='https://www.googleapis.com/youtube/v3/'+path+'?'+new URLSearchParams({part:'snippet',...q,key:cfg().key});let j;
+  try{j=await(await fetch(url)).json()}catch{j=await viaScript(url)}
+  if(j.error)throw new Error(j.error.errors?.[0]?.reason||j.error.message||j.error.code);return j;
+}
+async function sync(){
+  const c=cfg(),id=listId(c.url);if(busy)return;if(!c.key||!id)return config();
+  busy=true;$('sync').disabled=true;$('sync').textContent='Atualizando…';
+  try{
+    const head=await yt('playlists',{id});if(!head.items?.length)throw new Error('playlistNotFound');
+    let v=[],t='';do{const p=await yt('playlistItems',{playlistId:id,maxResults:50,...(t&&{pageToken:t})});v.push(...p.items);t=p.nextPageToken||''}while(t);
+    v=v.map(x=>({videoId:x.snippet.resourceId.videoId,title:x.snippet.title})).filter(x=>!/^(Private|Deleted) video$/.test(x.title));
+    if(!v.length)throw new Error('vazia');
+    const S0=D.semana||{},ids=v.map(x=>x.videoId),same=ids.join()===(S0.playlistIds||[]).join(),now=Date.now();
+    await save('semana',{...S0,items:same?S0.items:[...v,...(S0.items||[]).filter(i=>!i.videoId)],playlistIds:ids,playlistTitle:head.items[0].snippet.title,syncedAt:now,updatedAt:now},same?'Playlist lida, sem mudança':'Playlist atualizada');
+  }catch(e){
+    const m={playlistNotFound:'Playlist não encontrada. Ela precisa ser pública ou não listada.',vazia:'A playlist está vazia.',bloqueado:!navigator.onLine?'Sem internet. Sua lista continua como estava.':window.top!==window?'Você está na prévia. Baixe o arquivo e abra no Chrome para ler a playlist.':'O navegador bloqueou o YouTube. Teste numa janela anônima, sem extensões.',quotaExceeded:'O limite diário do YouTube acabou. Tente amanhã.'}[e.message]||(/key|badRequest|forbidden|blocked|accessNotConfigured/i.test(e.message)?'O YouTube recusou a chave. Confira em Configurar playlist.':navigator.onLine?'Não consegui ler a playlist: '+e.message:'Sem internet. Sua lista continua como estava.');toast(m);
+  }finally{busy=false;$('sync').disabled=false;$('sync').textContent='Atualizar playlist'}
+}
+$('fy').addEventListener('submit',async e=>{
+  e.preventDefault();const key=$('yk').value.trim(),url=$('yl').value.trim();
+  if(!key)return $('ym').textContent='Cole a chave de API.';if(!listId(url))return $('ym').textContent='Esse link não parece de uma playlist.';
+  try{await Nuvem.doc('acesso/youtube').set({key,url});ytc={key,url};$('dy').close();sync()}catch{$('ym').textContent='Não consegui salvar a chave.'}
+});
+// Backup (não leva a chave do YouTube)
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const day=()=>new Date().toLocaleDateString('sv');
+const backup=()=>download(`Backup musicas ${day()}.json`,JSON.stringify(Object.fromEntries(['planilha','semana','vinculos'].filter(n=>D[n]).map(n=>['app/'+n,D[n]]))),'application/json');
+const excel=()=>{const q=t=>'"'+String(t).replace(/"/g,'""')+'"';download(`Musicas ${day()}.csv`,'\ufeffNOME;TIME;SIG\r\n'+songs().map(s=>[q(s.n),fmt(s.b),'="'+s.s+'"'].join(';')).join('\r\n'),'text/csv')};
+$('rs').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f||!canEdit)return;
+  try{const N=JSON.parse(await f.text());if(!Array.isArray(N['app/planilha']?.songs))throw 0;
+    if(confirm(`Trocar tudo que está no site, para todo mundo, pelo backup com ${N['app/planilha'].songs.length} músicas?`)){
+      try{await Nuvem.setAll(Object.fromEntries(['app/planilha','app/semana','app/vinculos'].filter(k=>N[k]).map(k=>[k,N[k]])));toast('Backup restaurado')}catch{toast('Não consegui gravar o backup.')}}
+  }catch{toast('Esse arquivo não é um backup deste app.')}
+});
+// Metrônomo: clicks todos iguais, um por batida do BPM; em 6/8, dois por batida
+let drag=null,chosen=false,ac,timer,next;
+let last=null;
+const au=new Audio(),mmss=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';let auId=null;
+au.ontimeupdate=au.onloadedmetadata=()=>{$('sk').max=isFinite(au.duration)?au.duration:1;$('sk').value=au.currentTime;$('t1').textContent=mmss(au.currentTime);$('t2').textContent=mmss(au.duration)};
+au.onended=()=>{pause();au.currentTime=0};
+function startVS(k){
+  const id=+k.slice(3),f=VS.find(x=>x.id===id);if(!f)return stop();
+  if(auId!==id){URL.revokeObjectURL(au.src);au.src=URL.createObjectURL(f.blob);auId=id}
+  clearInterval(timer);play=last=k;const n=songs().find(s=>key(s)===f.k)?.n||f.name;
+  $('bar').hidden=false;$('seek').hidden=false;$('beat').hidden=true;$('pp').textContent='Pausar';$('bar').querySelector('b').textContent='VS: '+n;
+  if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:n,artist:'VS'});navigator.mediaSession.setActionHandler('pause',pause);navigator.mediaSession.setActionHandler('play',()=>last&&start(last))}
+  au.play().catch(e=>{if(e.name==='AbortError')return;stop();toast('Este navegador não toca esse formato. Converta para MP3.')});draw();
+}
+function pause(){clearInterval(timer);au.pause();play=null;$('pp').textContent='Continuar';draw()}
+function stop(){pause();last=null;au.currentTime=0;$('bar').hidden=true}
+// Espaço pausa e continua o último click (menos ao digitar ou com janela aberta)
+for(const t of['keydown','keyup'])document.addEventListener(t,e=>{
+  if(e.code!=='Space'||!last||e.target.closest?.('input:not([type=range]),select,textarea,dialog[open]')||document.querySelector('dialog[open]'))return;
+  e.preventDefault();if(t==='keydown'&&!e.repeat)play?pause():start(last);
+});
+function start(k){
+  if(k.startsWith('vs:'))return startVS(k);
+  au.pause();$('seek').hidden=true;$('beat').hidden=false;
+  const[n,b,sg]=k.split('|');clearInterval(timer);play=last=k;$('pp').textContent='Pausar';try{navigator.audioSession.type='playback'}catch{} // iPhone: toca mesmo no modo silencioso
+  ac??=new AudioContext();ac.resume();
+  const per=60/b/(sg.endsWith('/8')?2:1);next=ac.currentTime+.08;
+  $('bar').hidden=false;$('bar').querySelector('b').textContent=`${n}, ${fmt(b)} BPM em ${sg}`;
+  timer=setInterval(()=>{while(next<ac.currentTime+(document.hidden?1.5:.15)){
+    const o=ac.createOscillator(),g=ac.createGain(),t=next;
+    o.frequency.value=1200;g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.06);
+    setTimeout(()=>{$('beat').classList.add('x');setTimeout(()=>$('beat').classList.remove('x'),90)},Math.max(0,(t-ac.currentTime)*1000));
+    next+=per}},25);draw();
+}
+// Arrastar: na hora pela alça, ou segurando a linha. Rola a página perto das bordas.
+function move(g,from,to){
+  const mvd=L=>{L=[...L];L.splice(to,0,L.splice(from,1)[0]);return L};
+  if(from===to)return;
+  if(g==='w')week(mvd(D.semana.items));else store({cantatas:D.planilha.cantatas.map((c,n)=>n==g?{...c,songs:mvd(c.songs)}:c)});
+}
+let hold=null;
+const drop=()=>{clearTimeout(hold?.t);hold=null};
+const group=r=>[...r.parentNode.querySelectorAll(`.dr[data-g="${r.dataset.g}"]`)];
+function lift(row,y){
+  drop();const rows=group(row),from=rows.indexOf(row);
+  drag={row,rows,from,to:from,y0:y,y,s0:scrollY,box:rows.map(e=>({t:e.offsetTop,h:e.offsetHeight})),g:row.dataset.g};
+  row.parentNode.classList.add('moving');row.classList.add('held');navigator.vibrate?.(15);requestAnimationFrame(roll);
+}
+function place(){
+  const{row,rows,from,box,y,y0,s0}=drag,me=box[from],end=box[box.length-1];
+  const dy=Math.max(box[0].t-me.t,Math.min(end.t+end.h-me.t-me.h,y-y0+scrollY-s0)),top=me.t+dy,bot=top+me.h;
+  let to=from;box.forEach((b,i)=>{const mid=b.t+b.h/2;if(i<from&&top<mid)to=Math.min(to,i);if(i>from&&bot>mid)to=i});
+  drag.to=to;row.style.transform=`translateY(${dy}px)`;
+  rows.forEach((e,i)=>{if(i!==from)e.style.transform=i>from&&i<=to?`translateY(${-me.h}px)`:i<from&&i>=to?`translateY(${me.h}px)`:''});
+}
+function roll(){
+  if(!drag)return;const e=70,b=innerHeight-(play?70:0),v=drag.y<e?drag.y-e:drag.y>b-e?drag.y-b+e:0;
+  if(v)scrollBy(0,v/6);place();requestAnimationFrame(roll);
+}
+function land(ok){
+  drop();if(!drag)return;const{g,from,to,rows,row,late}=drag;drag=null;
+  row.parentNode.classList.remove('moving');row.classList.remove('held');rows.forEach(e=>e.style.transform='');
+  if(ok&&from!==to)move(g,from,to);else if(late)draw();
+}
+document.addEventListener('pointerdown',e=>{
+  const row=e.target.closest?.('.dr');if(!canEdit||!row||!e.isPrimary||e.button||drag)return;
+  if(e.target.closest('.grip')){e.preventDefault();lift(row,e.clientY)}
+  else if(!e.target.closest('button,a,select'))hold={x:e.clientX,y:e.clientY,t:setTimeout(()=>row.isConnected?lift(row,hold.y):drop(),300)};
+});
+document.addEventListener('pointermove',e=>{if(!e.isPrimary)return;if(drag)drag.y=e.clientY;else if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>8)drop()});
+document.addEventListener('pointerup',e=>{if(e.isPrimary){if(drag){drag.y=e.clientY;place()}land(true)}});
+document.addEventListener('pointercancel',()=>land(false));
+document.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(drag||hold)e.preventDefault()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    // Esc cancela o arrasto; fora isso, fecha o player (menos ao digitar ou com janela aberta)
+    if(drag)land(false);else if(last&&!e.target.closest?.('input:not([type=range]),select,textarea')&&!document.querySelector('dialog[open]'))stop();
+  }
+  const by={ArrowUp:-1,ArrowDown:1}[e.key],row=by&&e.target.closest?.('.grip')?.parentNode;if(!canEdit||!row||drag)return;
+  e.preventDefault();const L=group(row),i=L.indexOf(row),to=i+by,g=row.dataset.g;if(to<0||to>=L.length)return;
+  move(g,i,to);document.querySelectorAll(`.dr[data-g="${g}"] .grip`)[to]?.focus();
+});
+// Lembra a tela, a rolagem de cada uma, a busca e o filtro. Depois de 2 horas fora, volta a abrir na Semana.
+const VK='repertorio-tela';let pos={},pend=null;
+const keep=()=>{if(pend==null)pos[S.v]=scrollY;try{localStorage.setItem(VK,JSON.stringify({S,pos,at:Date.now()}))}catch{}};
+const back=()=>{if(pend!=null&&D.planilha){const y=pend;pend=null;scrollTo(0,y)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&chosen)keep()});
+addEventListener('pagehide',()=>{if(chosen)keep()});
+const go=v=>{pos[S.v]=scrollY;S.v=v;chosen=true;draw();scrollTo(0,pos[v]||0);keep()};
+document.addEventListener('click',e=>{
+  if(e.target===$('nav'))return $('nav').close(); // toque fora do menu
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,W=[...(D.semana?.items||[])];
+  if(b.id==='menu')$('nav').showModal();
+  else if(d.v){$('nav').close();go(d.v)}
+  else if(d.p)play===d.p?pause():start(d.p);
+  else if(b.id==='stop')stop();
+  else if(b.id==='pp')play?pause():start(last);
+  else if(d.f){S.f=S.f===d.f?'':d.f;draw()}
+  else if(b.id==='ord'){S.o=S.o==='b'?'n':'b';draw()}
+  else if(b.id==='novo')edit();
+  else if(b.id==='vadd')$('vf').click();
+  else if(d.vx){const f=VS.find(x=>x.id==d.vx);if(last==='vs:'+f.id)stop();vdb('readwrite',s=>s.delete(f.id)).then(vload).then(()=>toast('VS apagado deste aparelho',()=>vput(f)))}
+  else if(b.id==='sync')sync();
+  else if(d.m){$('nav').close();({config,backup,excel,login:()=>user?Nuvem.logout():Nuvem.login().catch(e=>{if(!/popup-closed|cancelled/.test(e.code))toast(e.code==='auth/unauthorized-domain'?'Falta liberar este endereço no Firebase, em Domínios autorizados.':e.code==='auth/popup-blocked'?'O navegador bloqueou a janela de login. Libere e tente de novo.':'Não consegui entrar: '+e.code)}),restore:()=>$('rs').click()})[d.m]()}
+  else if(b.id==='yq')$('dy').close();
+  else if(d.put)put(d.to,d.put);
+  else if(d.nw)edit(null,$('a'+d.nw).value.trim(),d.nw);
+  else if(d.ed)edit(d.ed);
+  else if(b.id==='fq')$('dlg').close();
+  else if(b.id==='fw'){$('dlg').close();if(W.some(i=>{const s=resolve(i).s;return s&&key(s)===ed}))toast('Já está na semana');else week([...W,{key:ed}],'Adicionada à semana',()=>week(W))}
+  else if(b.id==='fx'){const x=songs().find(s=>key(s)===ed);$('dlg').close();store({songs:songs().filter(s=>s!==x)},'Música excluída',()=>store({songs:[...songs(),x]}))}
+  else if(d.cn){if(canEdit)rename(b)}
+  else if(d.cl||d.cr){
+    // Limpar guarda a cantata em "antes"; Restaurar troca as duas de lugar, então nada se perde
+    const i=+(d.cl||d.cr),C=D.planilha.cantatas,A=D.planilha.antes||null,now=C[i],set=c=>C.map((x,n)=>n===i?c:x),back=()=>store({cantatas:C,antes:A});
+    if(d.cl)store({cantatas:set({...now,songs:[]}),antes:now},'Cantata limpa',back);
+    else store({cantatas:set(A),antes:now.songs.length?now:null},'Cantata anterior restaurada',back);
+  }
+  else if(b.id==='cq')$('dc').close();
+  else if(d.ct){const C=D.planilha.cantatas,[i,j]=d.ct.split(',');store({cantatas:C.map((c,n)=>n==i?{...c,songs:c.songs.filter((_,m)=>m!=j)}:c)},'Tirada da cantata',()=>store({cantatas:C}))}
+  else if(d.rm){const X=W.filter((_,i)=>i!=d.rm);week(X,'Tirada da semana',()=>week(W))}
+  else if(b.parentNode===$('toast')){$('toast').hidden=true;undo?.()}
+});
+document.addEventListener('change',e=>{
+  const i=e.target.dataset?.link;if(i==null||!e.target.value)return;const W=[...D.semana.items],it=W[i];
+  if(it.videoId)save('vinculos',{map:{...(D.vinculos?.map||{}),[it.videoId]:e.target.value}},'Ligação salva');
+  else{W[i]={...it,key:e.target.value};week(W)}
+});
+$('sk').addEventListener('input',e=>{au.currentTime=+e.target.value});
+$('vf').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)vadd(f)});
+document.addEventListener('change',e=>{const id=e.target.dataset?.vk;if(id==null)return;const f=VS.find(x=>x.id==id);vput({...f,k:e.target.value}).then(()=>toast('VS ligado à música'))});
+$('q').addEventListener('input',e=>{S.q=e.target.value;drawList()});
+const boot=async st=>{
+  let old;try{old=JSON.parse(localStorage.getItem(VK))}catch{}
+  if(old?.S&&Date.now()-old.at<72e5){S={...S,...old.S};pos=old.pos||{};chosen=true}
+  if(st?.v){S={...S,...st};chosen=true}
+  if(chosen)pend=pos[S.v]||0;$('q').value=S.q;draw();back();vload();
+  const late=setTimeout(()=>{if(!D.planilha&&!live.planilha){live.err='Não consegui carregar as músicas.';draw()}},10000);
+  try{await Nuvem.ready}catch(e){clearTimeout(late);live.err=e.message==='config'?'Falta preencher o arquivo firebase-config.js.':'Sem conexão com o banco de dados.';if(!D.planilha||e.message==='config'){D.planilha=null;draw()}return}
+  db=Nuvem;Nuvem.onUser(access);
+    for(const n of['planilha','semana','vinculos'])db.doc('app/'+n).onSnapshot(s=>{
+    if(!s.metadata?.fromCache)live[n]=true;
+    if(!s.exists&&s.metadata?.fromCache)return;
+    D[n]=s.exists?s.data():null;
+    if(n==='planilha'&&D[n]&&!D[n].cantatas?.length)D[n]={...D[n],cantatas:[{title:'Cantata',songs:[]}]};
+if(n==='planilha')clearTimeout(late);
+    try{localStorage.setItem('repertorio',JSON.stringify(D))}catch{}
+    draw();back();auto();
+  },()=>{live.err='Não consegui carregar as músicas.';draw()});
+};
+boot();
+}
+</script></body></html>
