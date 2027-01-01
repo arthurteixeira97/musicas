@@ -2,7 +2,11 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Músicas da semana</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f6f4ea);--top:light-dark(#ffe100,#ffe100);--soft:light-dark(#5c5c58,#b3b1a6);--line:light-dark(#dcdcd6,#34342f);--red:light-dark(#d3141c,#ff5a5a);--redbg:#d3141c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -106,13 +110,16 @@ const Nuvem=(()=>{
     return fb={F,U,fs,auth:U.getAuth(app)};
   })();
   const ref=p=>fb.F.doc(fb.fs,p);
-  return{ready,
+  // Leitura direta, sem esperar a biblioteca do Firebase: mostra as músicas mais cedo
+  const val=x=>{const[k,v]=Object.entries(x)[0];return k==='mapValue'?obj(v.fields):k==='arrayValue'?(v.values||[]).map(val):k==='integerValue'||k==='doubleValue'?Number(v):v},obj=f=>Object.fromEntries(Object.entries(f||{}).map(([k,x])=>[k,val(x)]));
+  const quick=async p=>{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${p}?key=${firebaseConfig.apiKey}`);if(!r.ok)throw new Error(r.status);return obj((await r.json()).fields)};
+  return{ready,quick,
     doc:p=>({onSnapshot:(f,e)=>fb.F.onSnapshot(ref(p),{includeMetadataChanges:true},s=>f(snap(s)),e),set:d=>fb.F.setDoc(ref(p),d),get:async()=>snap(await fb.F.getDoc(ref(p)))}),
     async setAll(m){const b=fb.F.writeBatch(fb.fs);for(const[p,d]of Object.entries(m))b.set(ref(p),d);await b.commit()},
     onUser:f=>fb.U.onAuthStateChanged(fb.auth,f),
     login:()=>fb.U.signInWithPopup(fb.auth,new fb.U.GoogleAuthProvider()),logout:()=>fb.U.signOut(fb.auth)};
 })();
-if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 <script>
 {
@@ -461,16 +468,20 @@ const boot=async st=>{
   if(st?.v){S={...S,...st};chosen=true}
   if(chosen)pend=pos[S.v]||0;$('q').value=S.q;draw();back();vload();
   const late=setTimeout(()=>{if(!D.planilha&&!live.planilha){live.err='Não consegui carregar as músicas.';draw()}},10000);
+  const names=['planilha','semana','vinculos'],show=(n,d)=>{
+    D[n]=d;
+    if(n==='planilha'&&D[n]&&!D[n].cantatas?.length)D[n]={...D[n],cantatas:[{title:'Cantata',songs:[]}]};
+    if(n==='planilha')clearTimeout(late);
+    try{localStorage.setItem('repertorio',JSON.stringify(D))}catch{}
+    draw();back();
+  };
+  if(typeof firebaseConfig!=='undefined')Promise.all(names.map(n=>Nuvem.quick('app/'+n).catch(()=>null))).then(R=>R.forEach((d,i)=>{if(d&&!live[names[i]])show(names[i],d)}));
   try{await Nuvem.ready}catch(e){clearTimeout(late);live.err=e.message==='config'?'Falta preencher o arquivo firebase-config.js.':'Sem conexão com o banco de dados.';if(!D.planilha||e.message==='config'){D.planilha=null;draw()}return}
   db=Nuvem;Nuvem.onUser(access);
-    for(const n of['planilha','semana','vinculos'])db.doc('app/'+n).onSnapshot(s=>{
+  for(const n of names)db.doc('app/'+n).onSnapshot(s=>{
     if(!s.metadata?.fromCache)live[n]=true;
     if(!s.exists&&s.metadata?.fromCache)return;
-    D[n]=s.exists?s.data():null;
-    if(n==='planilha'&&D[n]&&!D[n].cantatas?.length)D[n]={...D[n],cantatas:[{title:'Cantata',songs:[]}]};
-if(n==='planilha')clearTimeout(late);
-    try{localStorage.setItem('repertorio',JSON.stringify(D))}catch{}
-    draw();back();auto();
+    show(n,s.exists?s.data():null);auto();
   },()=>{live.err='Não consegui carregar as músicas.';draw()});
 };
 boot();
